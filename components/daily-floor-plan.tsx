@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -69,7 +69,12 @@ export function DailyFloorPlan({ tableCapacities, guests, onTableUpdate }) {
   const [mealData, setMealData] = useState([])
   const [kitchenSummary, setKitchenSummary] = useState({})
   const [tableData, setTableData] = useState({})
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => 
+    createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+  )
 
   // Simplified data fetching that uses meal_category directly
   const fetchMealData = useCallback(async () => {

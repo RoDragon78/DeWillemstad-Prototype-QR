@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
 import { clientStorage } from "@/utils/client-storage"
 
 // Add the missing imports at the top of the file
@@ -78,7 +78,12 @@ const TABLE_CAPACITIES = {
 
 export default function DashboardPage() {
   const router = useRouter()
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => 
+    createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    )
+  )
   const tableGuestsRef = useRef(null)
   const scrollPositionRef = useRef(0)
   const lastActionRef = useRef(null)

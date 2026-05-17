@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { User, Search, RefreshCw } from "lucide-react"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
 
 interface UnassignedGuestsProps {
@@ -23,7 +23,12 @@ export function UnassignedGuests({ currentTableNumber, onAssignGuest, refreshTri
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [assigningGuest, setAssigningGuest] = useState<string | null>(null)
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => 
+    createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+  )
 
   // Fetch unassigned guests with improved filtering
   const fetchUnassignedGuests = async () => {

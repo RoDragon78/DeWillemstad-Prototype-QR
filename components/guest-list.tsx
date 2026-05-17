@@ -3,7 +3,10 @@
 import type React from "react"
 
 import { useState, useEffect, useCallback, useRef } from "react"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 import {
   ArrowDown,
   ArrowUp,
@@ -55,7 +58,7 @@ export function GuestList() {
   const [totalPages, setTotalPages] = useState(1)
   const [availableTables, setAvailableTables] = useState<number[]>([])
   const tableRef = useRef<HTMLTableElement>(null)
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => createClient(supabaseUrl, supabaseAnonKey))
 
   const [filterMealStatus, setFilterMealStatus] = useState("all")
   const [filterNationality, setFilterNationality] = useState("")
