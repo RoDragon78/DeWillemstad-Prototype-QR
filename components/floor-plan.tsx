@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -68,7 +68,12 @@ export function FloorPlan({ tableCapacities, tableAssignments, guests, onTableUp
   const [showTableDialog, setShowTableDialog] = useState(false)
   const [removingGuest, setRemovingGuest] = useState(false)
   const [statusMessage, setStatusMessage] = useState(null)
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => 
+    createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL!,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    )
+  )
 
   // Get table color based on occupancy
   const getTableColor = (tableNumber) => {

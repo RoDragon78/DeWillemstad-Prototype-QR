@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { useRouter } from "next/navigation"
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
+import { createClient } from "@supabase/supabase-js"
 import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -21,7 +21,12 @@ const LANGUAGE_FLAGS = {
 
 export default function MealSelectionPage() {
   const router = useRouter()
-  const supabase = createClientComponentClient()
+  const [supabase] = useState(() => 
+    createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    )
+  )
   const [cabinNumber, setCabinNumber] = useState("")
   const [guests, setGuests] = useState([])
   const [menuItems, setMenuItems] = useState([])
